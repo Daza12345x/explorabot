@@ -40,7 +40,7 @@ Cada exploración deja una carpeta en `~/carrito_ws/resultados/`:
 
 ```
 LiDAR ──> SLAM Toolbox ──> mapa ──> explorador ──> meta ──> Nav2 (NavFn + MPPI) ──> ruedas
-ruedas + IMU ──> EKF ──> odometría ──┘                 └── al terminar: estaciones ──> patrulla
+ruedas ──> odometría ──┘                               └── al terminar: estaciones ──> patrulla
 ```
 
 1. **Fronteras** (`carrito/fronteras.py`): busca los bordes entre lo libre y lo desconocido, descarta los

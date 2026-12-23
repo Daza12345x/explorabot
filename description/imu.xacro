@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robot">
 
-    <!-- IMU sobre el eje de las ruedas. El EKF (config/ekf.yaml) solo usa su giro en z. -->
+    <!-- IMU sobre el eje de las ruedas. Publica /imu; la navegacion no la usa (ver my_controllers.yaml). -->
     <joint name="imu_joint" type="fixed">
         <parent link="base_link"/>
         <child link="imu_link"/>

@@ -42,6 +42,7 @@ ament_python_install_package(${PROJECT_NAME})
 
 install(PROGRAMS
   scripts/cmd_vel_bridge.py
+  scripts/activar_nav2.py
   scripts/explorador.py
   scripts/patrulla.py
   DESTINATION lib/${PROJECT_NAME}

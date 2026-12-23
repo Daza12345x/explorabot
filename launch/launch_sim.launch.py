@@ -1,4 +1,4 @@
-"""Gazebo + carrito + controladores + EKF.
+"""Gazebo + carrito + controladores.
 
   ros2 launch carrito launch_sim.launch.py mundo:=laboratorio
   ros2 launch carrito launch_sim.launch.py mundo:=almacen gui:=false
@@ -68,7 +68,4 @@ def generate_launch_description():
         spawner('joint_broad'),
         # /cmd_vel (Nav2 o teclado) -> controlador de las ruedas
         Node(package='carrito', executable='cmd_vel_bridge.py', output='screen'),
-        # Odometria de ruedas + IMU -> TF odom -> base_footprint
-        Node(package='robot_localization', executable='ekf_node', name='ekf_filter_node',
-             output='screen', parameters=[os.path.join(PKG, 'config', 'ekf.yaml')]),
     ])

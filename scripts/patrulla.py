@@ -158,7 +158,7 @@ class Patrulla(Node):
                                      (0, 0, 0.32), color(1, 1, 1), texto=e['nombre']))
         if self.estado in ('PATRULLANDO', 'VIAJANDO') and self.actual:
             arr.markers.append(marca(self, 'texto', 0, Marker.TEXT_VIEW_FACING, (0, 0, 0.75), (0, 0, 0.2),
-                                     color(1, .8, .4), marco='base_footprint', texto=f"→ {self.actual['nombre']}"))
+                                     color(1, .8, .4), marco='base_footprint', texto=f"Voy a {self.actual['nombre']}"))
         self.pub_marcas.publish(arr)
 
 

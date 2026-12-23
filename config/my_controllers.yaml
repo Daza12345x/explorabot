@@ -1,6 +1,6 @@
 controller_manager:
   ros__parameters:
-    update_rate: 30
+    update_rate: 50
     use_sim_time: true
 
     diff_cont:
@@ -22,8 +22,9 @@ diff_cont:
 
     use_stamped_vel: false
 
-    # El TF odom -> base_footprint lo publica el EKF (config/ekf.yaml)
-    enable_odom_tf: false
-    # x, y, z, roll, pitch, yaw. Sin esto valen 0 y el EKF ignoraria la IMU.
+    # Se probo unir ruedas e IMU con robot_localization: en 40 s de recorrido erraba de 60 a 226 cm,
+    # contra 10-12 cm de las ruedas solas. Por eso el TF odom -> base_footprint sale de aqui.
+    enable_odom_tf: true
+    # x, y, z, roll, pitch, yaw
     pose_covariance_diagonal:  [0.001, 0.001, 0.001, 0.001, 0.001, 0.03]
     twist_covariance_diagonal: [0.0004, 0.0001, 0.001, 0.001, 0.001, 0.02]

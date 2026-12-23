@@ -8,6 +8,7 @@ from rclpy.action import ActionClient
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from rclpy.time import Time
 from std_msgs.msg import ColorRGBA
+from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformException, TransformListener
 from visualization_msgs.msg import Marker
 
@@ -44,6 +45,9 @@ class Navegador:
         self.tf = Buffer()
         self._oyente = TransformListener(self.tf, nodo)
         self._cliente = ActionClient(nodo, NavigateToPose, 'navigate_to_pose')
+        # El servidor de metas aparece antes de estar activo, y entonces las rechaza
+        self._cliente_activo = nodo.create_client(Trigger, '/lifecycle_manager_navigation/is_active')
+        self._activo, self._pregunta = False, None
         self._turno = 0           # descarta respuestas de metas ya reemplazadas
         self._manejador = None
         self.activa = False
@@ -59,7 +63,13 @@ class Navegador:
                 math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z)))
 
     def listo(self):
-        return self._cliente.server_is_ready()
+        """True cuando Nav2 esta activo. Se consulta varias veces: no bloquea."""
+        if not self._activo:
+            if self._pregunta is not None and self._pregunta.done():
+                self._activo, self._pregunta = self._pregunta.result().success, None
+            elif self._pregunta is None and self._cliente_activo.service_is_ready():
+                self._pregunta = self._cliente_activo.call_async(Trigger.Request())
+        return self._activo and self._cliente.server_is_ready()
 
     def ir(self, x, y, giro, al_terminar):
         """Reemplaza la meta actual. al_terminar(bool) solo se llama si nadie la reemplazo."""

@@ -85,10 +85,18 @@ def test_prefiere_la_cercana_entre_iguales():
 def test_la_meta_no_queda_al_otro_lado_de_la_pared():
     r = cuarto(6, 4)
     rect(r, 3.0, 0.0, 3.1, 3.0, 100)            # dos cuartos unidos por arriba
-    rect(r, 3.1, 0.05, 3.4, 2.0, -1)            # sin ver, pegado a la pared por la derecha
-    f, = buscar_fronteras(r, (1, 1))
+    rect(r, 3.1, 0.05, 3.5, 2.0, -1)            # sin ver, pegado a la pared por la derecha
+    f, = buscar_fronteras(r, (2.3, 1))
     assert f.meta[0] > 3.1
     assert f.distancia > 4
+
+
+def test_meta_segura_deja_espacio_con_lo_desconocido():
+    r = cuarto()
+    rect(r, 5.9, 1.5, 6.05, 2.5, 0)
+    segura, = buscar_fronteras(r, (1, 2))
+    cerca, = buscar_fronteras(r, (1, 2), meta_segura=False)
+    assert segura.meta[0] < 5.85 < cerca.meta[0]
 
 
 def test_descartadas():

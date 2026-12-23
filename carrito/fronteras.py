@@ -120,13 +120,16 @@ def celda_cercana(mascara, fila, columna, radio):
 
 
 def buscar_fronteras(rejilla, robot, radio=0.24, holgura_meta=0.32, tamano_min=0.45,
-                     acercamiento=0.9, descartadas=()):
+                     acercamiento=0.9, abertura_min=0.68, meta_segura=True, descartadas=()):
     """Fronteras alcanzables desde `robot` (x, y), de mayor a menor puntaje.
 
     radio          radio del carrito, m
     holgura_meta   espacio libre que se pide alrededor de la meta, m
     tamano_min     se ignoran las mas pequenas: por ahi no cabe el carrito, m
     acercamiento   la meta queda a lo sumo a esta distancia de la frontera, m
+    abertura_min   ancho para que valga la pena ir a mirar; el carrito mide 0.40 m
+    meta_segura    preferir metas donde el carrito cabe entero en espacio ya visto: pegado
+                   a lo desconocido NavFn a veces no encuentra camino
     descartadas    pares (centro, meta) que ya fallaron
     """
     res = rejilla.resolucion
@@ -151,6 +154,8 @@ def buscar_fronteras(rejilla, robot, radio=0.24, holgura_meta=0.32, tamano_min=0
     n, etiquetas, datos, _ = cv2.connectedComponentsWithStats(borde.astype(np.uint8), connectivity=8)
 
     metas_validas = llega & (despeje > holgura_meta)
+    seguras = metas_validas & (cv2.distanceTransform(1 - desconocido, cv2.DIST_L2, 5) * res > radio)
+    opciones = ([seguras] if meta_segura else []) + [metas_validas, llega]
     margen = int(np.ceil(acercamiento / res)) + 1
     salida = []
     for i in range(1, n):
@@ -161,8 +166,8 @@ def buscar_fronteras(rejilla, robot, radio=0.24, holgura_meta=0.32, tamano_min=0
         f0, c0 = max(0, y - margen), max(0, x - margen)
         ventana = np.s_[f0:y + alto + margen, c0:x + ancho + margen]
         grupo = (etiquetas[ventana] == i)
-        if despeje[ventana][grupo].max() <= radio:
-            continue                                # abertura mas angosta que el carrito
+        if despeje[ventana][grupo].max() <= abertura_min / 2:
+            continue                                # rincon tras un mueble: no cabe
         fs, cs = np.nonzero(grupo)
         medio = np.argmin((fs - fs.mean()) ** 2 + (cs - cs.mean()) ** 2)
         fc, cc = int(fs[medio]), int(cs[medio])
@@ -172,8 +177,8 @@ def buscar_fronteras(rejilla, robot, radio=0.24, holgura_meta=0.32, tamano_min=0
 
         # Cerca por espacio libre: en linea recta podria quedar al otro lado de una pared
         cerca = np.isfinite(distancias(libre[ventana], zip(fs, cs), res, acercamiento))
-        for candidatas in (cerca & metas_validas[ventana], cerca & llega[ventana]):
-            mf, mc = np.nonzero(candidatas)
+        for validas in opciones:
+            mf, mc = np.nonzero(cerca & validas[ventana])
             if len(mf):
                 break
         else:

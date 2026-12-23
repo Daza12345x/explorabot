@@ -34,10 +34,13 @@ def generate_launch_description():
         incluir('carrito', 'launch_sim.launch.py', {'mundo': L('mundo'), 'gui': L('gui')}),
         # El carrito aparece donde empezo a explorar, que es el (0, 0) del mapa
         incluir('nav2_bringup', 'localization_launch.py', {
-            'use_sim_time': 'true', 'map': [L('carpeta'), '/mapa.yaml'],
+            'use_sim_time': 'true', 'autostart': 'false', 'map': [L('carpeta'), '/mapa.yaml'],
             'params_file': os.path.join(PKG, 'config', 'nav2_params.yaml')}),
         incluir('nav2_bringup', 'navigation_launch.py', {
-            'use_sim_time': 'true', 'params_file': os.path.join(PKG, 'config', 'nav2_explorar.yaml')}),
+            'use_sim_time': 'true', 'autostart': 'false',
+            'params_file': os.path.join(PKG, 'config', 'nav2_explorar.yaml')}),
+        Node(package='carrito', executable='activar_nav2.py', output='screen', parameters=[{
+            'gestores': ['lifecycle_manager_localization', 'lifecycle_manager_navigation']}]),
         Node(package='carrito', executable='patrulla.py', output='screen', parameters=[{
             'use_sim_time': True, 'estaciones': ParameterValue([L('carpeta'), '/estaciones.yaml'], value_type=str),
             'iniciar': ParameterValue(L('iniciar'), value_type=bool),
