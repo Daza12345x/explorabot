@@ -17,6 +17,7 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
@@ -37,7 +38,12 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
-install(PROGRAMS scripts/cmd_vel_bridge.py
+ament_python_install_package(${PROJECT_NAME})
+
+install(PROGRAMS
+  scripts/cmd_vel_bridge.py
+  scripts/explorador.py
+  scripts/patrulla.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
