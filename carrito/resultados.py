@@ -123,7 +123,7 @@ def cuadro(lienzo, rejilla, camino, pose, fronteras, segundos, metros, titulo='E
     lienzo.carrito(d, *pose)
     lienzo.panel_texto(d, titulo, [
         ('Área descubierta', f'{rejilla.area_libre:.0f} m²'), ('Tiempo', reloj(segundos)),
-        ('Recorrido', f'{metros:.1f} m')], 'En celeste, el borde\nde lo desconocido')
+        ('Recorrido', f'{metros:.1f} m')], 'En celeste, el borde\nde lo desconocido' if fronteras else 'En naranja, el recorrido\nde la exploración')
     return img
 
 
