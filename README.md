@@ -136,7 +136,7 @@ En `ws/resultados/` (o en `resultados/` de tu workspace, si clonaste dentro de `
 - **Hecho:** exploración, mapa, estaciones y patrulla en simulación, en dos mundos.
 - **Pendiente:** probarlo en un robot físico. El paquete conserva los archivos para una base con Arduino
   (`diffdrive_arduino`), pero no se han probado con esta versión.
-- **Límites conocidos:** el LiDAR solo ve a 23 cm del suelo, así que no detecta objetos más bajos ni
+- **Límites conocidos:** el LiDAR solo ve a 23,5 cm del suelo, así que no detecta objetos más bajos ni
   repisas altas, y no se ha probado con personas u objetos en movimiento. Si el equipo va saturado, el robot
   puede quedarse quieto unos segundos y dejar una frontera para el repaso final.
 
