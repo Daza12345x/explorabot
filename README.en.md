@@ -60,5 +60,5 @@ Simulation only: it has not been tested on a physical robot, nor with moving peo
 ## Credits
 
 Based on Josh Newans' [`my_bot`](https://github.com/joshnewans/my_bot) template. Warehouse models from AWS RoboMaker
-and [bcr_bot](https://github.com/blackcoffeerobotics/bcr_bot). Built with help from
-[Claude Code](https://claude.com/claude-code). [Apache 2.0](LICENSE.md) license.
+and [bcr_bot](https://github.com/blackcoffeerobotics/bcr_bot).
+[Apache 2.0](LICENSE.md) license.

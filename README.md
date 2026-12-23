@@ -149,6 +149,5 @@ En `ws/resultados/` (o en `resultados/` de tu workspace, si clonaste dentro de `
 - Parte de la plantilla [`my_bot`](https://github.com/joshnewans/my_bot) de Josh Newans (Articulated Robotics).
 - Los modelos del almacén vienen de AWS RoboMaker y [bcr_bot](https://github.com/blackcoffeerobotics/bcr_bot);
   ver [`models/ATRIBUCION.md`](models/ATRIBUCION.md).
-- Desarrollado con ayuda de [Claude Code](https://claude.com/claude-code).
 
 Licencia [Apache 2.0](LICENSE.md).
