@@ -5,9 +5,9 @@
 Autonomous mobile robot with LiDAR, simulated in ROS 2 and Gazebo. · <a href="README.md">Español</a>
 </p>
 
-[![ExploraBot drives through a warehouse while its map grows on the right](docs/demo.gif)](docs/demo.mp4)
+[![ExploraBot drives through a warehouse while its map grows on the right](docs/demo.gif)](https://cdn.jsdelivr.net/gh/Daza12345x/explorabot@main/docs/demo.mp4)
 
-<p align="center"><a href="docs/demo.mp4"><b>▶ Watch the full video</b></a></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/Daza12345x/explorabot@main/docs/demo.mp4"><b>▶ Watch the full video</b></a></p>
 
 No map is given and nobody drives it. The robot looks for the borders between what it has seen and what it
 has not, picks one, and repeats until nothing is left to discover. Then it spreads stations over the map,
@@ -34,6 +34,12 @@ One run per world, measured against the simulator's ground truth:
 | Mean robot position error | 1.6 cm | 1.6 cm |
 | Stations visited | 7 of 7 | 7 of 7 |
 | Closest distance to an obstacle | 12 cm | 7 cm |
+
+## Patrol
+
+Each station turns green once the robot has visited it:
+
+![The robot patrols the warehouse while stations turn green on the map](docs/patrulla.gif)
 
 ## Try it
 

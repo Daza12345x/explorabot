@@ -14,10 +14,10 @@ Robot móvil autónomo con LiDAR, simulado en ROS 2 y Gazebo.
   <a href="LICENSE.md"><img alt="Licencia Apache 2.0" src="https://img.shields.io/badge/Licencia-Apache%202.0-64748b"></a>
 </p>
 
-[![ExploraBot recorre un almacén mientras el mapa aparece a su derecha](docs/demo.gif)](docs/demo.mp4)
+[![ExploraBot recorre un almacén mientras el mapa aparece a su derecha](docs/demo.gif)](https://cdn.jsdelivr.net/gh/Daza12345x/explorabot@main/docs/demo.mp4)
 
 <p align="center">
-  <a href="docs/demo.mp4"><b>▶ Ver el video completo</b></a> ·
+  <a href="https://cdn.jsdelivr.net/gh/Daza12345x/explorabot@main/docs/demo.mp4"><b>▶ Ver el video completo</b></a> ·
   <a href="#resultados">Resultados</a> ·
   <a href="#cómo-funciona">Cómo funciona</a> ·
   <a href="#pruébalo">Pruébalo</a> ·
@@ -81,6 +81,10 @@ flowchart LR
 | **2. Explorador** | Va a la mejor frontera y vuelve a decidir cada segundo. Si una falla, la deja para un repaso final | [`scripts/explorador.py`](scripts/explorador.py) |
 | **3. Estaciones** | Reparte puntos por el mapa y los ordena en una vuelta corta | [`carrito/estaciones.py`](carrito/estaciones.py) |
 | **4. Patrulla** | Recorre las estaciones, o va a una por su nombre | [`scripts/patrulla.py`](scripts/patrulla.py) |
+
+Durante la patrulla, cada estación visitada pasa a verde:
+
+![El robot patrulla el almacén y las estaciones del mapa se ponen verdes](docs/patrulla.gif)
 
 <p align="center"><img alt="ExploraBot en Gazebo" src="docs/carrito.png" width="640"></p>
 
