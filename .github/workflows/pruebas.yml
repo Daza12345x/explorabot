@@ -1,0 +1,12 @@
+name: pruebas
+on: [push, pull_request]
+jobs:
+  logica:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install numpy opencv-python-headless pyyaml pillow pytest
+      - run: ./probar.sh

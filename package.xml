@@ -4,7 +4,7 @@
   <name>carrito</name>
   <version>1.0.0</version>
   <description>Carrito que explora un lugar desconocido, hace el mapa, crea estaciones y las patrulla (Gazebo Classic, ROS 2 Humble)</description>
-  <maintainer email="my_email@email.com">MY NAME</maintainer>
+  <maintainer email="168393106+Daza12345x@users.noreply.github.com">Daza12345x</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
@@ -15,6 +15,7 @@
   <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>nav_msgs</exec_depend>
   <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
   <exec_depend>std_msgs</exec_depend>
   <exec_depend>std_srvs</exec_depend>
   <exec_depend>visualization_msgs</exec_depend>
