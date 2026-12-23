@@ -153,6 +153,14 @@ def test_estaciones_separadas_y_ruta_corta():
     assert vuelta <= azar * 1.05
 
 
+def test_estaciones_lejos_del_borde_del_mapa():
+    r = cuarto(6, 4, margen=0)                  # el mapa termina en la pared...
+    r.datos[:, -1] = 0                          # ...y a esa pared le falta la columna
+    ruta, _ = est.crear_ruta(r, (1, 2), cuantas=4)
+    assert len(ruta) > 2
+    assert max(e['x'] for e in ruta) < 6.0 - 0.4
+
+
 def test_camino_recto_y_sin_chocar():
     r = cuarto()
     rect(r, 3.0, 0.0, 3.1, 3.0, 100)

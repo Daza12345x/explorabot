@@ -254,7 +254,8 @@ planner_server:
       downsampling_factor: 1
       allow_unknown: true
       max_iterations: 1000000
-      max_on_approach_iterations: 1000
+      # Alto: con 1000 se conformaba con quedar a 40 cm de metas a las que si podia llegar
+      max_on_approach_iterations: 20000
       max_planning_time: 1.0
       cost_travel_multiplier: 2.0
       use_final_approach_orientation: false

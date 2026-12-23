@@ -72,9 +72,11 @@ def holgura(rejilla):
     return cv2.distanceTransform(libre_de_obstaculo, cv2.DIST_L2, 5) * rejilla.resolucion
 
 
-def transitable(rejilla, radio):
-    """Celdas libres donde cabe el centro del carrito."""
-    return rejilla.libre & (holgura(rejilla) > radio)
+def espacio_visto(rejilla):
+    """Distancia (m) de cada celda a lo que no se sabe libre: obstaculo, desconocido o el
+    borde del mapa, que a veces se corta justo en una pared y no la incluye."""
+    libre = np.pad(rejilla.libre.astype(np.uint8), 1)
+    return cv2.distanceTransform(libre, cv2.DIST_L2, 5)[1:-1, 1:-1] * rejilla.resolucion
 
 
 def distancias(paso, inicios, resolucion, limite=np.inf):
@@ -154,7 +156,7 @@ def buscar_fronteras(rejilla, robot, radio=0.24, holgura_meta=0.32, tamano_min=0
     n, etiquetas, datos, _ = cv2.connectedComponentsWithStats(borde.astype(np.uint8), connectivity=8)
 
     metas_validas = llega & (despeje > holgura_meta)
-    seguras = metas_validas & (cv2.distanceTransform(1 - desconocido, cv2.DIST_L2, 5) * res > radio)
+    seguras = metas_validas & (espacio_visto(rejilla) > radio)
     opciones = ([seguras] if meta_segura else []) + [metas_validas, llega]
     margen = int(np.ceil(acercamiento / res)) + 1
     salida = []

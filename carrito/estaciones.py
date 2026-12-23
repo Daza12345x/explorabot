@@ -2,7 +2,7 @@
 import numpy as np
 import yaml
 
-from carrito.fronteras import celda_cercana, distancias, holgura
+from carrito.fronteras import celda_cercana, distancias, espacio_visto, holgura
 
 
 def repartir(rejilla, base, cuantas=6, separacion=2.0, radio=0.24, holgura_min=0.45):
@@ -14,8 +14,7 @@ def repartir(rejilla, base, cuantas=6, separacion=2.0, radio=0.24, holgura_min=0
     inicio = celda_cercana(paso, *rejilla.celda(*base), 1.0 / res)
     if inicio is None:
         return [tuple(base)]
-    comodas = paso & (despeje > holgura_min)
-    # lejos tambien del borde de lo desconocido
+    comodas = paso & (espacio_visto(rejilla) > holgura_min)
     lejania = distancias(paso, [inicio], res)
     puntos = [tuple(base)]
     while len(puntos) <= cuantas:
