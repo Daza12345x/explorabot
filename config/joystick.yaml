@@ -1,0 +1,31 @@
+joy_node:
+  ros__parameters:
+    device_id: 0
+    deadzone: 0.05
+    autorepeat_rate: 20.0
+
+# Mapa calibrado con RadioMaster Pocket (EdgeTX USB Joystick, 8 ejes / 24 botones):
+#  stick derecho vertical   -> eje 1 (arriba = -1)
+#  stick derecho horizontal -> eje 0 (derecha = -1, giro horario, correcto)
+#  switches SA-SD salen como ejes (4-7), no como botones -> sin dead-man por boton.
+#  Los sticks vuelven al centro solos, asi que es seguro en sim.
+teleop_node:
+  ros__parameters:
+    axis_linear:
+      x: 1
+    scale_linear:
+      x: -0.5
+    scale_linear_turbo:
+      x: -1.0
+
+    axis_angular:
+      yaw: 0
+    scale_angular:
+      yaw: 0.5
+    scale_angular_turbo:
+      yaw: 1.0
+
+    enable_button: 6
+    enable_turbo_button: 7
+
+    require_enable_button: false

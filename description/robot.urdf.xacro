@@ -1,5 +1,25 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro"  name="robot">
 
+    <xacro:arg name="use_ros2_control" default="true" />
+    <xacro:arg name="sim_mode" default="true" />
+
     <xacro:include filename="robot_core.xacro" />
+    <!-- Sim: elige entre ros2_control Gazebo o plugin clasico -->
+    <xacro:if value="$(arg sim_mode)">
+        <xacro:if value="$(arg use_ros2_control)">
+            <xacro:include filename="ros2_urdf.xacro" />
+        </xacro:if>
+        <xacro:unless value="$(arg use_ros2_control)">
+            <xacro:include filename="gazebo_control.xacro" />
+        </xacro:unless>
+    </xacro:if>
+    <!-- Real: hardware Arduino, ignora Gazebo -->
+    <xacro:unless value="$(arg sim_mode)">
+        <xacro:include filename="ros2_control_real.xacro" />
+    </xacro:unless>
+    <xacro:include filename="lidar.xacro"/>
+    <xacro:include filename="camera.xacro"/>
+    <!--<xacro:include filename="depth_camera.xacro"/>-->
+
 </robot>

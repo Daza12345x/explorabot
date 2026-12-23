@@ -1,0 +1,59 @@
+# Parametros Nav2 para my_bot (Humble). Fase 1: solo localizacion (map_server + amcl).
+# Uso: ros2 launch nav2_bringup localization_launch.py map:=<ruta>/my_map_save.yaml
+#      use_sim_time:=true params_file:=<ruta>/nav2_params.yaml
+
+# map_server lo levanta localization_launch.py con el `map:=` que le pases.
+# La seccion debe existir para que el launch inyecte yaml_filename.
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: ""
+
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    # Marcos del video de SLAM (base_footprint existe en robot_core.xacro)
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    global_frame_id: map
+    scan_topic: scan
+    # Pose inicial = spawn de Gazebo (0,0,0). Si se pierde, boton 2D Pose Estimate en RViz.
+    set_initial_pose: true
+    initial_pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
+    # Filtro de particulas (defaults estables para lidar 2D)
+    min_particles: 500
+    max_particles: 2000
+    pf_err: 0.05
+    pf_z: 0.99
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2
+    # Modelo de medida del laser
+    laser_model_type: likelihood_field
+    max_beams: 60
+    z_hit: 0.5
+    z_short: 0.05
+    z_max: 0.05
+    z_rand: 0.5
+    sigma_hit: 0.2
+    lambda_short: 0.1
+    # Actualizacion y TF
+    update_min_d: 0.05
+    update_min_a: 0.05
+    resample_interval: 1
+    transform_tolerance: 0.5
+    gui_publish_rate: 10.0
+    save_pose_rate: 0.5
+
+lifecycle_manager_localization:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    node_names: ['map_server', 'amcl']
+    bond_timeout: 4.0
