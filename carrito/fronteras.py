@@ -129,7 +129,7 @@ def buscar_fronteras(rejilla, robot, radio=0.24, holgura_meta=0.32, tamano_min=0
     acercamiento   la meta queda a lo sumo a esta distancia de la frontera, m
     abertura_min   ancho para que valga la pena ir a mirar; el carrito mide 0.40 m
     meta_segura    preferir metas donde el carrito cabe entero en espacio ya visto: pegado
-                   a lo desconocido NavFn a veces no encuentra camino
+                   a lo desconocido el planificador puede no encontrar camino
     descartadas    pares (centro, meta) que ya fallaron
     """
     res = rejilla.resolucion

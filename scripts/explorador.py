@@ -266,7 +266,7 @@ class Explorador(Node):
             aro = [(0.33 * math.cos(a), 0.33 * math.sin(a), 0.0) for a in np.linspace(0, 2 * math.pi, 41)]
             arr.markers.append(marca(self, 'luz', 0, Marker.LINE_STRIP, (0, 0, 0.03), (0.035, 0, 0), luz,
                                      marco='base_footprint', puntos=aro))
-            texto = f'{self.estado}\n{area:.0f} m2 | {resultados.reloj(t)} | {self.metros:.0f} m'
+            texto = f'{self.estado}\n{area:.0f}m2 {resultados.reloj(t)} {self.metros:.0f}m'
             arr.markers.append(marca(self, 'texto', 0, Marker.TEXT_VIEW_FACING, (0, 0, 0.95), (0, 0, 0.24),
                                      color(1, 1, 1), marco='base_footprint', texto=texto))
         self.pub_marcas.publish(arr)

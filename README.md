@@ -39,7 +39,7 @@ Cada exploración deja una carpeta en `~/carrito_ws/resultados/`:
 ## Cómo funciona
 
 ```
-LiDAR ──> SLAM Toolbox ──> mapa ──> explorador ──> meta ──> Nav2 (NavFn + MPPI) ──> ruedas
+LiDAR ──> SLAM Toolbox ──> mapa ──> explorador ──> meta ──> Nav2 (Smac 2D + MPPI) ──> ruedas
 ruedas ──> odometría ──┘                               └── al terminar: estaciones ──> patrulla
 ```
 

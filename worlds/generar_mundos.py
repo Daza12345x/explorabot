@@ -75,7 +75,7 @@ MUEBLES = [                                # x, y, sx, sy, alto, color
 
 
 def laboratorio():
-    s = CABEZA.format(nombre='laboratorio', camara='-6.5 -7.5 8.5 0 0.75 0.85') + suelo(40)
+    s = CABEZA.format(nombre='laboratorio', camara='0 -5 11.5 0 1.15 1.5708') + suelo(40)
     for i, (x0, y0, x1, y1) in enumerate(PAREDES):
         s += caja(f'pared_{i}', (x0+x1)/2, (y0+y1)/2, abs(x1-x0)+G, abs(y1-y0)+G, 0.9, '.86 .87 .88')
     for i, (x, y, sx, sy, h, c) in enumerate(MUEBLES):
@@ -99,7 +99,7 @@ MODELOS = [                                # modelo, x, y, z, giro
 
 
 def almacen():
-    s = CABEZA.format(nombre='almacen', camara='-11 -13 15 0 0.80 0.87') + suelo(60, visual=False)
+    s = CABEZA.format(nombre='almacen', camara='-6.5 0 20 0 1.22 0') + suelo(60, visual=False)
     for i, (m, x, y, z, a) in enumerate(MODELOS):
         s += (f'    <include><name>{m}_{i}</name><uri>model://aws_robomaker_warehouse_{m}_01</uri>'
               f'<pose>{x:g} {y:g} {z:g} 0 0 {a:g}</pose></include>\n')
