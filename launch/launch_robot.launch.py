@@ -14,7 +14,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
 
-    package_name = 'my_bot'
+    package_name = 'carrito'
 
     # Robot State Publisher con tiempo real y hardware real
     # sim_mode=false -> usa ros2_control_real.xacro (DiffDriveArduino)
@@ -71,7 +71,7 @@ def generate_launch_description():
 
     # Bridge /cmd_vel -> /diff_cont/cmd_vel_unstamped para teleop
     cmd_vel_bridge = Node(
-        package='my_bot',
+        package='carrito',
         executable='cmd_vel_bridge.py',
         output='screen',
     )

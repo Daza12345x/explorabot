@@ -16,7 +16,7 @@ def generate_launch_description():
     sim_mode = LaunchConfiguration('sim_mode')
 
     # Process the URDF file
-    pkg_path = os.path.join(get_package_share_directory('my_bot'))
+    pkg_path = os.path.join(get_package_share_directory('carrito'))
     xacro_file = os.path.join(pkg_path,'description','robot.urdf.xacro')
     # Use Command substitution so the args are passed to xacro
     # (xacro.process_file + mappings cannot be forwarded through includes)
