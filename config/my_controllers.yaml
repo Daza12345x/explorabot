@@ -13,10 +13,17 @@ diff_cont:
   ros__parameters:
     publish_rate: 50.0
 
-    base_frame_id: base_link
+    odom_frame_id: odom
+    base_frame_id: base_footprint
     left_wheel_names: ['left_wheel_joint']
     right_wheel_names: ['right_wheel_joint']
-    wheel_separation: 0.297
+    wheel_separation: 0.35
     wheel_radius: 0.05
 
     use_stamped_vel: false
+
+    # El TF odom -> base_footprint lo publica el EKF (config/ekf.yaml)
+    enable_odom_tf: false
+    # x, y, z, roll, pitch, yaw. Sin esto valen 0 y el EKF ignoraria la IMU.
+    pose_covariance_diagonal:  [0.001, 0.001, 0.001, 0.001, 0.001, 0.03]
+    twist_covariance_diagonal: [0.0004, 0.0001, 0.001, 0.001, 0.001, 0.02]

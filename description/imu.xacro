@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robot">
+
+    <!-- IMU sobre el eje de las ruedas. El EKF (config/ekf.yaml) solo usa su giro en z. -->
+    <joint name="imu_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="imu_link"/>
+        <origin xyz="0 0 0.09" rpy="0 0 0"/>
+    </joint>
+    <link name="imu_link"/>
+
+    <!-- Va en base_footprint: Gazebo fusiona los enlaces fijos y este es el que queda.
+         Un giro en z es igual en todo el chasis. -->
+    <gazebo reference="base_footprint">
+        <sensor name="imu" type="imu">
+            <always_on>true</always_on>
+            <update_rate>50</update_rate>
+            <imu>
+                <angular_velocity>
+                    <z>
+                        <noise type="gaussian">
+                            <mean>0.0</mean>
+                            <stddev>0.003</stddev>
+                        </noise>
+                    </z>
+                </angular_velocity>
+            </imu>
+            <plugin name="imu_controller" filename="libgazebo_ros_imu_sensor.so">
+                <ros>
+                    <remapping>~/out:=imu</remapping>
+                </ros>
+                <frame_name>imu_link</frame_name>
+                <initial_orientation_as_reference>false</initial_orientation_as_reference>
+            </plugin>
+        </sensor>
+    </gazebo>
+</robot>
